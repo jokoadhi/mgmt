@@ -12,6 +12,12 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#007AFF" />
+    <link
+      rel="apple-touch-icon"
+      href="https://cdn-icons-png.flaticon.com/512/584/584026.png"
+    />
 
     <style>
       body {
@@ -102,6 +108,15 @@
         }
       }
     </style>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("sw.js")
+          .then(() => console.log("PWA: Service Worker Registered"))
+          .catch((err) => console.log("PWA: Register Failed", err));
+      }
+    </script>
   </head>
   <body class="flex items-center justify-center min-h-screen p-6">
     <div class="ios-glass p-10 rounded-[3rem] w-full max-w-[400px] floating">
